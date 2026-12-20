@@ -1,0 +1,12 @@
+# 작업용 (커밋하지 않음)
+.archify/
+.claude/
+CLAUDE.md
+
+# 비밀 값
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

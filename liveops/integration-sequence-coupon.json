@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Trisakion LiveOps — 쿠폰 사용 흐름",
+    "output": "liveops/integration-sequence-coupon.html",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "서명 인증"
+        },
+        "dashed": {
+          "label": "배치 시작"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "플레이어",
+      "sublabel": "쿠폰 입력",
+      "icon": "person"
+    },
+    {
+      "id": "eob",
+      "type": "backend",
+      "label": "eob 쿠폰 서비스",
+      "sublabel": "redeemCoupon"
+    },
+    {
+      "id": "batch",
+      "type": "backend",
+      "label": "eob 재처리 배치",
+      "sublabel": "매일 04:00",
+      "icon": "clock"
+    },
+    {
+      "id": "edb",
+      "type": "database",
+      "label": "eob MongoDB",
+      "sublabel": "player_coupon · 우편"
+    },
+    {
+      "id": "cp",
+      "type": "backend",
+      "label": "coupon_platform",
+      "sublabel": "S2S API"
+    },
+    {
+      "id": "cpdb",
+      "type": "database",
+      "label": "쿠폰 저장소",
+      "sublabel": "MySQL · Redis"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 418,
+      "label": "1. reserve — 쿠폰 소모 확정"
+    },
+    {
+      "from": 432,
+      "to": 734,
+      "label": "2. 기록 → 우편 지급 → confirm"
+    },
+    {
+      "from": 748,
+      "to": 1016,
+      "label": "3. 실패 분기 — confirm 3회 실패 · 기록 후 크래시 → 새벽 재처리"
+    }
+  ],
+  "messages": [
+    {
+      "id": "b-redeem",
+      "from": "user",
+      "to": "eob",
+      "y": 194,
+      "label": "POST /coupon/redeem",
+      "variant": "emphasis"
+    },
+    {
+      "id": "b-reserve",
+      "from": "eob",
+      "to": "cp",
+      "y": 228,
+      "label": "POST /v1/coupons/{code}/reserve — API Key + HMAC-SHA256",
+      "variant": "security"
+    },
+    {
+      "id": "b-nonce",
+      "from": "cp",
+      "to": "cpdb",
+      "y": 262,
+      "label": "서명 확인 후 nonce 등록",
+      "variant": "security"
+    },
+    {
+      "id": "b-spres",
+      "from": "cp",
+      "to": "cpdb",
+      "y": 296,
+      "label": "SP_COUPON_RESERVE",
+      "variant": "emphasis"
+    },
+    {
+      "id": "b-usage",
+      "from": "cpdb",
+      "to": "cp",
+      "y": 330,
+      "label": "usageId · reward_data",
+      "variant": "return"
+    },
+    {
+      "id": "b-resok",
+      "from": "cp",
+      "to": "eob",
+      "y": 364,
+      "label": "result 0 + coupon_code_usage_id (= usageId)",
+      "variant": "return"
+    },
+    {
+      "id": "b-reject",
+      "from": "eob",
+      "to": "user",
+      "y": 398,
+      "label": "거부면 11001~11004",
+      "variant": "return"
+    },
+    {
+      "id": "b-record",
+      "from": "eob",
+      "to": "edb",
+      "y": 476,
+      "label": "player_coupon 기록 (_id = usageId)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "b-mail",
+      "from": "eob",
+      "to": "edb",
+      "y": 510,
+      "label": "player_mailbox 우편 지급 (sourceId = usageId)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "b-granted",
+      "from": "eob",
+      "to": "edb",
+      "y": 544,
+      "label": "mailGrantedAt 기록"
+    },
+    {
+      "id": "b-confirm",
+      "from": "eob",
+      "to": "cp",
+      "y": 578,
+      "label": "confirm — 실패하면 1초 · 3초 뒤 재시도 (총 3회)",
+      "variant": "security"
+    },
+    {
+      "id": "b-spconf",
+      "from": "cp",
+      "to": "cpdb",
+      "y": 612,
+      "label": "SP_COUPON_CONFIRM"
+    },
+    {
+      "id": "b-confok",
+      "from": "cp",
+      "to": "eob",
+      "y": 646,
+      "label": "confirmed_at",
+      "variant": "return"
+    },
+    {
+      "id": "b-confirmed",
+      "from": "eob",
+      "to": "edb",
+      "y": 680,
+      "label": "confirm 성공 시 confirmedAt 기록"
+    },
+    {
+      "id": "b-200",
+      "from": "eob",
+      "to": "user",
+      "y": 714,
+      "label": "200 — 우편함에서 수령",
+      "variant": "return"
+    },
+    {
+      "id": "b-scan",
+      "from": "batch",
+      "to": "edb",
+      "y": 792,
+      "label": "매일 04:00 confirmedAt = null 조회",
+      "variant": "dashed"
+    },
+    {
+      "id": "b-pending",
+      "from": "edb",
+      "to": "batch",
+      "y": 826,
+      "label": "미확인 건 목록",
+      "variant": "return"
+    },
+    {
+      "id": "b-resend",
+      "from": "batch",
+      "to": "edb",
+      "y": 860,
+      "label": "우편 기록 없으면 같은 usageId로 재발송",
+      "variant": "emphasis"
+    },
+    {
+      "id": "b-dup",
+      "from": "edb",
+      "to": "batch",
+      "y": 894,
+      "label": "이미 있으면 E11000 → 건너뜀",
+      "variant": "return"
+    },
+    {
+      "id": "b-reconf",
+      "from": "batch",
+      "to": "cp",
+      "y": 928,
+      "label": "confirm 다시 보고 (HMAC)",
+      "variant": "security"
+    },
+    {
+      "id": "b-reok",
+      "from": "cp",
+      "to": "batch",
+      "y": 962,
+      "label": "confirmed_at (멱등)",
+      "variant": "return"
+    },
+    {
+      "id": "b-close",
+      "from": "batch",
+      "to": "edb",
+      "y": 996,
+      "label": "confirmedAt 기록 → 다음 배치에서 제외"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "reserve의 동시성 제어 (한 트랜잭션)",
+      "items": [
+        "RANDOM 코드: status 1→2 조건부 UPDATE. 0건이면 33001. FIXED 코드: 사용중인지만 확인",
+        "캠페인: used_qty < usable_qty, 운영중, 기간 안일 때만 used_qty +1. 0건이면 33002",
+        "사용 기록을 먼저 INSERT한 뒤 COUNT ... FOR UPDATE로 유저 한도 재확인. 넘으면 전부 롤백하고 33003",
+        "유저 한도가 1이면 같은 코드·유저의 재요청에 기존 usageId를 그대로 반환 (멱등)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "상태 전이",
+      "items": [
+        "reserve 성공 = 바로 최종 소모. \"예약 중\" 상태는 없음",
+        "confirm은 confirmed_at이 비어 있을 때만 기록. 코드·캠페인 상태는 바꾸지 않음",
+        "eob의 player_coupon: reservedAt → mailGrantedAt → confirmedAt"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "중복 지급 차단",
+      "items": [
+        "player_mailbox의 (sourceType, sourceId) 유니크 인덱스가 최종 방어선. sourceType은 \"coupon\", sourceId는 usageId",
+        "우편 발송과 confirm이 모두 멱등이라 배치에 중복 실행 방지 락이 없음",
+        "confirm이 끝내 실패해도 유저 응답은 성공 — 보상은 이미 우편으로 지급됨"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "에러 코드 변환 (coupon_platform → eob)",
+      "items": [
+        "31005 없는 코드 → 11001, 33001 사용됨·중지 → 11002, 33002 캠페인 불가 → 11003, 33003 한도 초과 → 11004, 30001 필수값 누락 → 11000",
+        "그 밖(인증 100xx, 요청 과다 40001, 네트워크 오류)은 모두 11999 (HTTP 500)"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "알려진 한계 · 해결 이력",
+      "items": [
+        "reserve 성공 뒤 player_coupon 기록 전에 크래시하면 배치가 찾지 못함. 한도 1이면 유저가 다시 입력해 복구되고, 한도 2 이상이면 새로 소모됨",
+        "해결됨: 한도 2 이상 FIXED 코드에서 두 번째 confirm 누락 → confirm에 coupon_code_usage_id를 지정해 해결 (coupon_platform 0475244, enhance-or-bust a0bff6d)"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "근거 커밋",
+      "items": [
+        "enhance-or-bust 940b09c: src/contexts/coupon/application/couponService.ts, src/contexts/coupon/infrastructure/couponRedemptionStore.ts, src/contexts/mailbox/infrastructure/mongoMailboxRepository.ts",
+        "coupon_platform 9af9cef: database/procedures/SP_COUPON_RESERVE.sql, SP_COUPON_CONFIRM.sql, backend/src/common/s2s-auth/s2s-auth.guard.ts",
+        "confirm 수정 커밋: coupon_platform 0475244, enhance-or-bust a0bff6d",
+        "gm_platform b016b44: 이 흐름에는 관여하지 않음",
+        "코드 줄 단위 근거는 프로젝트별 다이어그램 참조"
+      ]
+    }
+  ]
+}

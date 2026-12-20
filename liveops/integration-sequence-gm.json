@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Trisakion LiveOps — GM 운영 흐름",
+    "output": "liveops/integration-sequence-gm.html",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "승인 · API Key 인증"
+        },
+        "dashed": {
+          "label": "반려 · 비동기 반영"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "ap",
+      "type": "external",
+      "label": "승인자",
+      "sublabel": "개발자·승인자·최고관리자",
+      "icon": "person"
+    },
+    {
+      "id": "op",
+      "type": "external",
+      "label": "운영자",
+      "sublabel": "실행 요청",
+      "icon": "person"
+    },
+    {
+      "id": "gm",
+      "type": "backend",
+      "label": "gm_platform",
+      "sublabel": "실행 서비스"
+    },
+    {
+      "id": "gdb",
+      "type": "database",
+      "label": "gm MySQL",
+      "sublabel": "api_execution"
+    },
+    {
+      "id": "eob",
+      "type": "backend",
+      "label": "enhance-or-bust",
+      "sublabel": "/gm/* 라우트"
+    },
+    {
+      "id": "edb",
+      "type": "database",
+      "label": "eob MongoDB",
+      "sublabel": "우편 · master_*"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 282,
+      "label": "1. 실행 요청"
+    },
+    {
+      "from": 296,
+      "to": 462,
+      "label": "2. 승인 대기 — 승인 필요 API를 OPERATOR가 요청했을 때만"
+    },
+    {
+      "from": 476,
+      "to": 744,
+      "label": "3. 게임서버 호출 — 즉시 실행이거나 승인된 뒤"
+    },
+    {
+      "from": 758,
+      "to": 822,
+      "label": "4. 기획 데이터 저장이면 — 실시간 반영으로 이어짐"
+    }
+  ],
+  "messages": [
+    {
+      "id": "c-exec",
+      "from": "op",
+      "to": "gm",
+      "y": 194,
+      "label": "POST /apis/:api_id/execute",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-create",
+      "from": "gm",
+      "to": "gdb",
+      "y": 228,
+      "label": "권한 확인 · PENDING(10) 저장",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-imm",
+      "from": "gdb",
+      "to": "gm",
+      "y": 262,
+      "label": "is_immediate (즉시 실행 여부)",
+      "variant": "return"
+    },
+    {
+      "id": "c-pending",
+      "from": "gm",
+      "to": "op",
+      "y": 340,
+      "label": "PENDING(10) 이력 반환",
+      "variant": "return"
+    },
+    {
+      "id": "c-approve",
+      "from": "ap",
+      "to": "gm",
+      "y": 374,
+      "label": "approve",
+      "variant": "security"
+    },
+    {
+      "id": "c-spapp",
+      "from": "gm",
+      "to": "gdb",
+      "y": 408,
+      "label": "승인 처리 10 → 20",
+      "variant": "security"
+    },
+    {
+      "id": "c-reject",
+      "from": "ap",
+      "to": "gm",
+      "y": 442,
+      "label": "반려면 reject → 30, 종료",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-call",
+      "from": "gm",
+      "to": "eob",
+      "y": 520,
+      "label": "POST /gm/grant-mail 또는 /gm/save-* (X-API-Key + X-GM-* 헤더)",
+      "variant": "security"
+    },
+    {
+      "id": "c-mail",
+      "from": "eob",
+      "to": "edb",
+      "y": 554,
+      "label": "grant-mail: 우편 지급",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-save",
+      "from": "eob",
+      "to": "edb",
+      "y": 588,
+      "label": "save-*: master_* 저장, 버전 +1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-resp",
+      "from": "eob",
+      "to": "gm",
+      "y": 622,
+      "label": "{ result, message, data }",
+      "variant": "return"
+    },
+    {
+      "id": "c-result",
+      "from": "gm",
+      "to": "gdb",
+      "y": 656,
+      "label": "결과 저장: 성공 40 · 실패 50",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-opdone",
+      "from": "gm",
+      "to": "op",
+      "y": 690,
+      "label": "즉시 실행: 최종 이력",
+      "variant": "return"
+    },
+    {
+      "id": "c-apdone",
+      "from": "gm",
+      "to": "ap",
+      "y": 724,
+      "label": "승인 건: 최종 이력",
+      "variant": "return"
+    },
+    {
+      "id": "c-stream",
+      "from": "edb",
+      "to": "eob",
+      "y": 802,
+      "label": "Change Stream → 캐시 갱신",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "승인 대기에 걸리는 조건",
+      "items": [
+        "승인 필요(is_required_approval = 1)이고 요청자가 OPERATOR일 때만 대기. 그 밖의 역할은 즉시 실행",
+        "역할은 세션 값이 아니라 그 프로젝트의 실제 권한을 다시 조회해 판정 (최고관리자 제외)",
+        "OPERATOR는 운영(40) 단계 API만 실행 가능. 아니면 20001",
+        "승인은 PENDING일 때만 성공. 이미 처리된 건은 31009"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "저장 요청의 두 가지 모양",
+      "items": [
+        "편집 그리드 저장: 조회 API에 등록된 update_endpoint로 { data: [전체 행] }을 전송 (is_update = 1)",
+        "출석부 3종(정의·보상·캐치업 가격): 행 배열이 아니라 개별 필드를 전송",
+        "저장 Endpoint는 모두 13개. 형식 오류는 10000, 사용 중인 데이터 삭제는 10003, 출석부 규칙 위반은 12006~12008"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "기획 데이터 저장 → 실시간 반영",
+      "items": [
+        "save-* 저장은 enhance-or-bust의 \"기획 데이터 실시간 반영 (무중단)\" 시퀀스로 이어짐",
+        "위치: enhance-or-bust 레포 docs/diagrams/sequence-masterdata-hotreload.html",
+        "변경 이벤트를 놓쳐도 버전 비교 폴링(기본 5분)이 따라잡음"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "알려진 한계 · 해결 이력",
+      "items": [
+        "해결됨: eob 감사 로그에 실제 운영자가 남지 않던 문제 → gm_platform이 X-GM-Operator-Id / X-GM-Approver-Id(승인 건만) / X-GM-Execution-Id 헤더를 보내고, eob는 grant-mail을 log_mailbox에 actorType=GM, actorId=운영자 user_id, changes.approverId·executionId로 기록 (운영자 헤더가 없으면 GM_UNKNOWN)",
+        "save-*는 eob 감사 로그 자체를 남기지 않음",
+        "해결됨: 운영자 추적 → log_mailbox의 executionId로 eob 로그와 gm_platform의 api_execution을 바로 연결",
+        "grant-mail은 호출마다 새 sourceId를 만들어 중복을 막지 못함. 10초(기본값) 타임아웃으로 FAILED여도 지급됐을 수 있으니 재실행 전 확인 필요"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "근거 커밋",
+      "items": [
+        "gm_platform b016b44: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_APPROVE_API_EXECUTION.sql",
+        "enhance-or-bust 940b09c: src/contexts/gm/routes/gmRoutes.ts, src/contexts/gm/application/gmService.ts, src/shared-kernel/masterData/masterDataWatcher.ts",
+        "실행자 식별 헤더 커밋: enhance-or-bust 4a005f4, gm_platform fa33a9b",
+        "coupon_platform 9af9cef: 이 흐름에는 관여하지 않음",
+        "코드 줄 단위 근거는 프로젝트별 다이어그램 참조"
+      ]
+    }
+  ]
+}

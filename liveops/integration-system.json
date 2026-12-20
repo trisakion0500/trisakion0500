@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Trisakion LiveOps — 게임서버 · 운영툴 · 쿠폰 연동",
+    "output": "liveops/integration-system.html",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "사람 · 연결 예정"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "운영자 · 승인자",
+      "sublabel": "GM 화면에서 실행·승인",
+      "icon": "person",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "player",
+      "type": "external",
+      "label": "플레이어",
+      "sublabel": "게임 화면 (브라우저)",
+      "icon": "person",
+      "pos": [
+        500,
+        40
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "podium",
+      "type": "external",
+      "label": "Podium DE",
+      "sublabel": "랭킹·정산 (연결 예정)",
+      "pos": [
+        980,
+        40
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "gm",
+      "type": "backend",
+      "label": "gm_platform",
+      "sublabel": "승인 필요 API: 운영자는 대기",
+      "pos": [
+        40,
+        220
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "eob",
+      "type": "backend",
+      "label": "enhance-or-bust",
+      "sublabel": "게임서버 (Express)",
+      "pos": [
+        500,
+        220
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "coupon",
+      "type": "backend",
+      "label": "coupon_platform",
+      "sublabel": "서명 검증 · nonce 재사용 차단",
+      "pos": [
+        980,
+        220
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "gmdb",
+      "type": "database",
+      "label": "MySQL",
+      "sublabel": "운영 실행 이력 (api_execution)",
+      "pos": [
+        40,
+        400
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "eobdb",
+      "type": "database",
+      "label": "MongoDB",
+      "sublabel": "게임 데이터 (player, master_*)",
+      "pos": [
+        500,
+        400
+      ],
+      "size": [
+        190,
+        84
+      ]
+    },
+    {
+      "id": "cpdb",
+      "type": "database",
+      "label": "MySQL",
+      "sublabel": "쿠폰 데이터 (coupon_*)",
+      "pos": [
+        980,
+        400
+      ],
+      "size": [
+        190,
+        84
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "op-gm",
+      "from": "operator",
+      "to": "gm",
+      "label": "실행 요청 · 승인"
+    },
+    {
+      "id": "player-eob",
+      "from": "player",
+      "to": "eob",
+      "label": "쿠폰 코드 입력"
+    },
+    {
+      "id": "gm-eob",
+      "from": "gm",
+      "to": "eob",
+      "label": "/gm/* 조회·지급·저장 (X-API-Key)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "eob-coupon",
+      "from": "eob",
+      "to": "coupon",
+      "label": "reserve·confirm (Key+HMAC-SHA256)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "eob-podium",
+      "from": "eob",
+      "to": "podium",
+      "label": "연결 예정",
+      "variant": "dashed"
+    },
+    {
+      "id": "gm-db",
+      "from": "gm",
+      "to": "gmdb",
+      "label": "실행 이력 저장"
+    },
+    {
+      "id": "eob-db",
+      "from": "eob",
+      "to": "eobdb",
+      "label": "게임 데이터 읽기·쓰기"
+    },
+    {
+      "id": "cp-db",
+      "from": "coupon",
+      "to": "cpdb",
+      "label": "소모 확정 · 지급 확인"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "시스템별 역할",
+      "items": [
+        "enhance-or-bust: 게임 판정과 보상 지급을 맡는 게임서버",
+        "gm_platform: 게임서버 API를 등록·승인·실행하는 운영툴",
+        "coupon_platform: 쿠폰을 발급하고 사용을 확정하는 서버",
+        "Podium DE: 시즌 랭킹·정산 서버. 아직 연결 코드가 없어 \"연결 예정\""
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "인증 방식 비교",
+      "items": [
+        "gm_platform → eob: X-API-Key 하나를 상수 시간 비교. 불일치는 401 (10001). Timestamp·nonce·서명 없음. 실행자 식별용 X-GM-* 헤더 별도 전송(인증 아님)",
+        "eob → coupon_platform: X-API-Key + Timestamp + Nonce + Signature 헤더 4개. 요청 원문을 HMAC-SHA256으로 서명",
+        "받는 쪽 검증 순서: 헤더 10012 → 시각 ±300초(기본값) 10013 → API Key 10010 → 중지 여부 10014 → 서명 10011 → nonce 재사용 10015",
+        "nonce 등록: Redis를 켜면 SET NX, 끄거나 장애면 MySQL 유니크 제약 (project_id, nonce)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "데이터 주인",
+      "items": [
+        "게임 데이터 = enhance-or-bust (플레이어, 우편, 기획 데이터)",
+        "쿠폰 데이터 = coupon_platform (캠페인, 코드, 사용 기록)",
+        "운영 실행 이력 = gm_platform (api_execution: 요청자, 승인자, 요청 원문, 결과)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "gm_platform의 등록·승인 구조",
+      "items": [
+        "API는 개발자(또는 최고관리자)가 등록하고 개발(20)에서 시작 → 승인(30) → 운영(40). 운영자(OPERATOR)는 운영(40) API만 실행",
+        "Endpoint나 승인 필요 여부 등을 바꾸면 자동으로 개발(20)로 돌아감",
+        "승인 대기는 \"승인 필요 API + 운영자(OPERATOR)\"일 때만. 개발자·승인자·최고관리자는 즉시 실행"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "프로젝트별 상세 다이어그램",
+      "items": [
+        "GM Platform https://claude.ai/artifact/LemUn4WyDe5PBD3vVtU9qg",
+        "Coupon Platform https://claude.ai/artifact/SCbVx3z7Hgxk9ZZnNfBtgs",
+        "enhance-or-bust https://claude.ai/artifact/SZULG8NaYNFrQNBTvMef8Z",
+        "Podium DE https://claude.ai/artifact/ByxAsvBe5hEXuPasLd1fUS"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "근거 커밋",
+      "items": [
+        "enhance-or-bust 940b09c: src/shared-kernel/gmApiKeyAuth.ts, src/contexts/gm/routes/gmRoutes.ts, src/contexts/coupon/infrastructure/couponS2sClient.ts",
+        "gm_platform b016b44: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_UPDATE_API.sql",
+        "coupon_platform 9af9cef: backend/src/common/s2s-auth/s2s-auth.guard.ts, database/procedures/SP_NONCE_INSERT.sql",
+        "실행자 식별 헤더 커밋: enhance-or-bust 4a005f4, gm_platform fa33a9b",
+        "코드 줄 단위 근거는 프로젝트별 다이어그램 참조"
+      ]
+    }
+  ]
+}
