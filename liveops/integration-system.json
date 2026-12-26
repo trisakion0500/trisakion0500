@@ -240,10 +240,10 @@
       "dot": "cyan",
       "title": "프로젝트별 상세 다이어그램",
       "items": [
-        "GM Platform https://claude.ai/artifact/LemUn4WyDe5PBD3vVtU9qg",
-        "Coupon Platform https://claude.ai/artifact/SCbVx3z7Hgxk9ZZnNfBtgs",
-        "enhance-or-bust https://claude.ai/artifact/SZULG8NaYNFrQNBTvMef8Z",
-        "Podium DE https://claude.ai/artifact/ByxAsvBe5hEXuPasLd1fUS"
+        "GM Platform https://trisakion0500.github.io/gm_platform/diagrams/",
+        "Coupon Platform https://trisakion0500.github.io/coupon_platform/diagrams/",
+        "enhance-or-bust https://trisakion0500.github.io/enhance-or-bust/diagrams/",
+        "Podium DE https://trisakion0500.github.io/podium-de/diagrams/"
       ]
     },
     {
