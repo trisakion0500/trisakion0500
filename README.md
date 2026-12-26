@@ -18,7 +18,7 @@
 
 ## 아키텍처 다이어그램
 
-- [LiveOps 연동 (게임서버 · 운영툴 · 쿠폰)](https://claude.ai/artifact/8Ec8pgFNKYcC3hcNRLEMLc)
+- [LiveOps 연동 (게임서버 · 운영툴 · 쿠폰)](https://trisakion0500.github.io/trisakion0500/liveops/)
 - [enhance-or-bust](https://claude.ai/artifact/SZULG8NaYNFrQNBTvMef8Z)
 - [gm_platform](https://claude.ai/artifact/LemUn4WyDe5PBD3vVtU9qg)
 - [coupon_platform](https://claude.ai/artifact/SCbVx3z7Hgxk9ZZnNfBtgs)
@@ -32,19 +32,19 @@
 - **enhance-or-bust → coupon_platform**: 쿠폰 사용을 확정(reserve)하고, 우편으로 보상을 지급한 뒤 결과를 알립니다(confirm). API Key와 HMAC-SHA256 서명으로 인증합니다.
 - **podium-de 연동은 예정**입니다. 아직 enhance-or-bust와 연결하는 코드가 없습니다.
 
-다이어그램: [브라우저에서 바로 보기](https://claude.ai/artifact/8Ec8pgFNKYcC3hcNRLEMLc)
+다이어그램: [브라우저에서 바로 보기](https://trisakion0500.github.io/trisakion0500/liveops/)
 
-원본은 [`liveops/`](liveops/) 폴더에 있습니다. HTML은 내려받아 브라우저로 열면 됩니다.
+원본은 [`liveops/`](liveops/) 폴더에 있습니다.
 
 | 다이어그램 | 원본 |
 |---|---|
-| 통합 시스템 | [HTML](liveops/integration-system.html) · [JSON](liveops/integration-system.json) |
-| 쿠폰 사용 흐름 | [HTML](liveops/integration-sequence-coupon.html) · [JSON](liveops/integration-sequence-coupon.json) |
-| GM 운영 흐름 | [HTML](liveops/integration-sequence-gm.html) · [JSON](liveops/integration-sequence-gm.json) |
+| 통합 시스템 | [HTML](https://trisakion0500.github.io/trisakion0500/liveops/integration-system.html) · [JSON](liveops/integration-system.json) |
+| 쿠폰 사용 흐름 | [HTML](https://trisakion0500.github.io/trisakion0500/liveops/integration-sequence-coupon.html) · [JSON](liveops/integration-sequence-coupon.json) |
+| GM 운영 흐름 | [HTML](https://trisakion0500.github.io/trisakion0500/liveops/integration-sequence-gm.html) · [JSON](liveops/integration-sequence-gm.json) |
 
 ## 어디부터 보면 되는지
 
-1. [LiveOps 연동 다이어그램](https://claude.ai/artifact/8Ec8pgFNKYcC3hcNRLEMLc)에서 세 서버가 어떻게 나뉘고 연결되는지 봅니다.
+1. [LiveOps 연동 다이어그램](https://trisakion0500.github.io/trisakion0500/liveops/)에서 세 서버가 어떻게 나뉘고 연결되는지 봅니다.
 2. [enhance-or-bust README](https://github.com/trisakion0500/enhance-or-bust#readme)에서 연동의 중심인 게임서버를 봅니다.
 3. [coupon_platform](https://github.com/trisakion0500/coupon_platform#기술적-도전과-해결)의 "기술적 도전과 해결"에서 S2S 인증, 멱등성, 동시성 처리를 봅니다.
 4. [podium-de 설계 문서](https://github.com/trisakion0500/podium-de/blob/HEAD/docs/01_DESIGN.md)와 [결정 기록](https://github.com/trisakion0500/podium-de/blob/HEAD/docs/02_DECISIONS.md)에서 설계와 그 이유를 봅니다.
