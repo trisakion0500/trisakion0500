@@ -250,9 +250,9 @@
       "dot": "slate",
       "title": "근거 커밋",
       "items": [
-        "enhance-or-bust 940b09c: src/shared-kernel/gmApiKeyAuth.ts, src/contexts/gm/routes/gmRoutes.ts, src/contexts/coupon/infrastructure/couponS2sClient.ts",
-        "gm_platform b016b44: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_UPDATE_API.sql",
-        "coupon_platform 9af9cef: backend/src/common/s2s-auth/s2s-auth.guard.ts, database/procedures/SP_NONCE_INSERT.sql",
+        "enhance-or-bust fa4e322: src/shared-kernel/gmApiKeyAuth.ts, src/contexts/gm/routes/gmRoutes.ts, src/contexts/coupon/infrastructure/couponS2sClient.ts",
+        "gm_platform 07f40fb: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_UPDATE_API.sql",
+        "coupon_platform 7e779c6: backend/src/common/s2s-auth/s2s-auth.guard.ts, database/procedures/SP_NONCE_INSERT.sql",
         "실행자 식별 헤더 커밋: enhance-or-bust 4a005f4, gm_platform fa33a9b",
         "코드 줄 단위 근거는 프로젝트별 다이어그램 참조"
       ]

@@ -5674,7 +5674,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>편집 그리드 저장: 조회 API에 등록된 update_endpoint로 { data: [전체 행] }을 전송 (is_update = 1)</li>
           <li>출석부 3종(정의·보상·캐치업 가격): 행 배열이 아니라 개별 필드를 전송</li>
-          <li>저장 Endpoint는 모두 13개. 형식 오류는 10000, 사용 중인 데이터 삭제는 10003, 출석부 규칙 위반은 12006~12008</li>
+          <li>저장 Endpoint는 모두 13개. 형식 오류는 10000, 사용 중인 데이터 삭제는 10003, 출석부 규칙 위반은 12006~12009</li>
         </ul>
       </div>
 
@@ -5709,10 +5709,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>근거 커밋</h3>
         </div>
         <ul>
-          <li>gm_platform b016b44: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_APPROVE_API_EXECUTION.sql</li>
-          <li>enhance-or-bust 940b09c: src/contexts/gm/routes/gmRoutes.ts, src/contexts/gm/application/gmService.ts, src/shared-kernel/masterData/masterDataWatcher.ts</li>
+          <li>gm_platform 07f40fb: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_APPROVE_API_EXECUTION.sql</li>
+          <li>enhance-or-bust fa4e322: src/contexts/gm/routes/gmRoutes.ts, src/contexts/gm/application/gmService.ts, src/shared-kernel/masterData/masterDataWatcher.ts</li>
           <li>실행자 식별 헤더 커밋: enhance-or-bust 4a005f4, gm_platform fa33a9b</li>
-          <li>coupon_platform 9af9cef: 이 흐름에는 관여하지 않음</li>
+          <li>coupon_platform 7e779c6: 이 흐름에는 관여하지 않음</li>
           <li>코드 줄 단위 근거는 프로젝트별 다이어그램 참조</li>
         </ul>
       </div>
