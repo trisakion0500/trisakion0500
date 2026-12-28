@@ -297,10 +297,10 @@
       "dot": "slate",
       "title": "근거 커밋",
       "items": [
-        "enhance-or-bust fa4e322: src/contexts/coupon/application/couponService.ts, src/contexts/coupon/infrastructure/couponRedemptionStore.ts, src/contexts/mailbox/infrastructure/mongoMailboxRepository.ts",
-        "coupon_platform 7e779c6: database/procedures/SP_COUPON_RESERVE.sql, SP_COUPON_CONFIRM.sql, backend/src/common/s2s-auth/s2s-auth.guard.ts",
+        "enhance-or-bust b9757f0: src/contexts/coupon/application/couponService.ts, src/contexts/coupon/infrastructure/couponRedemptionStore.ts, src/contexts/mailbox/infrastructure/mongoMailboxRepository.ts",
+        "coupon_platform f960910: database/procedures/SP_COUPON_RESERVE.sql, SP_COUPON_CONFIRM.sql, backend/src/common/s2s-auth/s2s-auth.guard.ts",
         "confirm 수정 커밋: coupon_platform 0475244, enhance-or-bust a0bff6d",
-        "gm_platform 07f40fb: 이 흐름에는 관여하지 않음",
+        "gm_platform 8579f0c: 이 흐름에는 관여하지 않음",
         "코드 줄 단위 근거는 프로젝트별 다이어그램 참조"
       ]
     }

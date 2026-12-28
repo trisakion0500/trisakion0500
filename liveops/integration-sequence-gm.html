@@ -5203,7 +5203,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / 도판 04">
-      <svg viewBox="0 0 920 920" data-sequence-column-fit="spread" data-reader-fit="width-first" role="img" lang="ko" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="sequence">
+      <svg viewBox="0 0 920 1202" data-sequence-column-fit="spread" data-reader-fit="width-first" role="img" lang="ko" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="sequence">
         <title id="archify-diagram-title">Trisakion LiveOps — GM 운영 흐름</title>
         <desc id="archify-diagram-description">Archify로 생성한 시퀀스 다이어그램입니다.</desc>
         <!-- Definitions -->
@@ -5237,13 +5237,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="segment" data-composition-frame-id="3" x="48" y="758" width="824" height="64" rx="10" class="c-lane" stroke-width="1"/>
 
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="segment" data-composition-frame-id="4" x="48" y="836" width="824" height="268" rx="10" class="c-lane" stroke-width="1"/>
+
         <!-- Lifelines -->
-        <path d="M 116.5 142 L 116.5 824" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
-        <path d="M 258.3 142 L 258.3 824" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
-        <path d="M 400.1 142 L 400.1 824" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
-        <path d="M 541.9000000000001 142 L 541.9000000000001 824" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
-        <path d="M 683.7 142 L 683.7 824" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
-        <path d="M 825.5 142 L 825.5 824" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
+        <path d="M 116.5 142 L 116.5 1106" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
+        <path d="M 258.3 142 L 258.3 1106" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
+        <path d="M 400.1 142 L 400.1 1106" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
+        <path d="M 541.9000000000001 142 L 541.9000000000001 1106" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
+        <path d="M 683.7 142 L 683.7 1106" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
+        <path d="M 825.5 142 L 825.5 1106" class="a-default" stroke-width="0.8" stroke-dasharray="3,7"/>
 
         <!-- Activations -->
 
@@ -5337,11 +5339,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
         </g>
 
-        <g data-edge-from="gm" data-edge-to="gdb" data-edge-label="결과 저장: 성공 40 · 실패 50" data-edge-key="11" data-edge-id="c-result">
+        <g data-edge-from="gm" data-edge-to="gdb" data-edge-label="결과 저장: 성공 40 · 실패 50 (+ 결과 모름 표시)" data-edge-key="11" data-edge-id="c-result">
           <path data-composition-edge-from="gm" data-composition-edge-to="gdb" data-composition-edge-id="c-result" data-composition-points="407.1,656;534.9000000000001,656" d="M 407.1 656 L 534.9000000000001 656" class="a-emphasis" data-animate="edge" style="--step:11" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <g data-detail="context">
-          <rect x="372.6000000000001" y="636" width="196.79999999999998" height="18" rx="3" class="c-mask"/>
-          <text x="471.00000000000006" y="646" class="t-edge-emphasis" font-size="11" text-anchor="middle">결과 저장: 성공 40 · 실패 50</text>
+          <rect x="309.9000000000001" y="636" width="322.2" height="18" rx="3" class="c-mask"/>
+          <text x="471.0000000000001" y="646" class="t-edge-emphasis" font-size="11" text-anchor="middle">결과 저장: 성공 40 · 실패 50 (+ 결과 모름 표시)</text>
         </g>
         </g>
 
@@ -5369,6 +5371,62 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
         </g>
 
+        <g data-edge-from="op" data-edge-to="gm" data-edge-label="POST /api-executions/:id/retry" data-edge-key="15" data-edge-id="r-retry">
+          <path data-composition-edge-from="op" data-composition-edge-to="gm" data-composition-edge-id="r-retry" data-composition-points="265.3,880;393.1,880" d="M 265.3 880 L 393.1 880" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <g data-detail="context">
+          <rect x="224.20000000000005" y="860" width="210" height="18" rx="3" class="c-mask"/>
+          <text x="329.20000000000005" y="870" class="t-edge-emphasis" font-size="11" text-anchor="middle">POST /api-executions/:id/retry</text>
+        </g>
+        </g>
+
+        <g data-edge-from="gm" data-edge-to="gdb" data-edge-label="50 → 20, 재승인 없음" data-edge-key="16" data-edge-id="r-reset">
+          <path data-composition-edge-from="gm" data-composition-edge-to="gdb" data-composition-edge-id="r-reset" data-composition-points="407.1,914;534.9000000000001,914" d="M 407.1 914 L 534.9000000000001 914" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <g data-detail="context">
+          <rect x="399.00000000000006" y="894" width="144" height="18" rx="3" class="c-mask"/>
+          <text x="471.00000000000006" y="904" class="t-edge-emphasis" font-size="11" text-anchor="middle">50 → 20, 재승인 없음</text>
+        </g>
+        </g>
+
+        <g data-edge-from="gm" data-edge-to="eob" data-edge-label="같은 요청 본문 + 같은 X-GM-Idempotency-Key" data-edge-key="17" data-edge-id="r-call">
+          <path data-composition-edge-from="gm" data-composition-edge-to="eob" data-composition-edge-id="r-call" data-composition-points="407.1,948;676.7,948" d="M 407.1 948 L 676.7 948" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <g data-detail="context">
+          <rect x="397.30000000000007" y="928" width="289.2" height="18" rx="3" class="c-mask"/>
+          <text x="541.9000000000001" y="938" class="t-edge-security" font-size="11" text-anchor="middle">같은 요청 본문 + 같은 X-GM-Idempotency-Key</text>
+        </g>
+        </g>
+
+        <g data-edge-from="eob" data-edge-to="edb" data-edge-label="우편 insert (sourceId = 멱등 키)" data-edge-key="18" data-edge-id="r-mail">
+          <path data-composition-edge-from="eob" data-composition-edge-to="edb" data-composition-edge-id="r-mail" data-composition-points="690.7,982;818.5,982" d="M 690.7 982 L 818.5 982" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <g data-detail="context">
+          <rect x="643" y="962" width="223.2" height="18" rx="3" class="c-mask"/>
+          <text x="754.6" y="972" class="t-edge-emphasis" font-size="11" text-anchor="middle">우편 insert (sourceId = 멱등 키)</text>
+        </g>
+        </g>
+
+        <g data-edge-from="edb" data-edge-to="eob" data-edge-label="이미 있으면 중복 키로 걸러짐" data-edge-key="19" data-edge-id="r-dupkey">
+          <path data-composition-edge-from="edb" data-composition-edge-to="eob" data-composition-edge-id="r-dupkey" data-composition-points="818.5,1016;690.7,1016" d="M 818.5 1016 L 690.7 1016" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
+        <g data-detail="context">
+          <rect x="656.2" y="996" width="196.79999999999998" height="18" rx="3" class="c-mask"/>
+          <text x="754.6" y="1006" class="t-muted" font-size="11" text-anchor="middle">이미 있으면 중복 키로 걸러짐</text>
+        </g>
+        </g>
+
+        <g data-edge-from="eob" data-edge-to="gm" data-edge-label="이미 지급됐으면 200 &quot;이미 처리된 지급입니다.&quot;" data-edge-key="20" data-edge-id="r-dup">
+          <path data-composition-edge-from="eob" data-composition-edge-to="gm" data-composition-edge-id="r-dup" data-composition-points="676.7,1050;407.1,1050" d="M 676.7 1050 L 407.1 1050" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
+        <g data-detail="context">
+          <rect x="387.4000000000001" y="1030" width="309" height="18" rx="3" class="c-mask"/>
+          <text x="541.9000000000001" y="1040" class="t-muted" font-size="11" text-anchor="middle">이미 지급됐으면 200 &quot;이미 처리된 지급입니다.&quot;</text>
+        </g>
+        </g>
+
+        <g data-edge-from="gm" data-edge-to="gdb" data-edge-label="성공 40 저장" data-edge-key="21" data-edge-id="r-ok">
+          <path data-composition-edge-from="gm" data-composition-edge-to="gdb" data-composition-edge-id="r-ok" data-composition-points="407.1,1084;534.9000000000001,1084" d="M 407.1 1084 L 534.9000000000001 1084" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <g data-detail="context">
+          <rect x="425.4000000000001" y="1064" width="91.19999999999999" height="18" rx="3" class="c-mask"/>
+          <text x="471.0000000000001" y="1074" class="t-edge-emphasis" font-size="11" text-anchor="middle">성공 40 저장</text>
+        </g>
+        </g>
+
         <!-- Segment Labels -->
         <g data-graph-role="segment-label" data-segment-id="0">
           <rect x="56" y="134" width="76.4" height="18" rx="3" class="c-mask"/>
@@ -5385,6 +5443,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <g data-graph-role="segment-label" data-segment-id="3">
           <rect x="56" y="736" width="263.6" height="18" rx="3" class="c-mask"/>
           <text x="62" y="749" class="t-muted" font-size="9" font-weight="600">4. 기획 데이터 저장이면 — 실시간 반영으로 이어짐</text>
+        </g>
+        <g data-graph-role="segment-label" data-segment-id="4">
+          <rect x="56" y="814" width="258.4" height="18" rx="3" class="c-mask"/>
+          <text x="62" y="827" class="t-muted" font-size="9" font-weight="600">5. 결과를 모르는 실패면 — 같은 키로 다시 보내기</text>
         </g>
 
         <!-- Participants -->
@@ -5458,22 +5520,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <!-- Legend -->
         <g data-legend="">
-          <text x="40" y="846" class="t-primary" font-size="12" font-weight="650">범례</text>
-          <g data-legend-semantic-kind="emphasis" data-legend-x="40" data-legend-baseline="866" data-legend-width="99">
-            <path d="M 40 863 L 74 863" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-            <text x="83" y="866" class="t-muted" font-size="10" font-weight="500">주요 요청</text>
+          <text x="40" y="1128" class="t-primary" font-size="12" font-weight="650">범례</text>
+          <g data-legend-semantic-kind="emphasis" data-legend-x="40" data-legend-baseline="1148" data-legend-width="99">
+            <path d="M 40 1145 L 74 1145" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+            <text x="83" y="1148" class="t-muted" font-size="10" font-weight="500">주요 요청</text>
           </g>
-          <g data-legend-semantic-kind="return" data-legend-x="161" data-legend-baseline="866" data-legend-width="68">
-            <path d="M 161 863 L 195 863" class="a-default" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
-            <text x="204" y="866" class="t-muted" font-size="10" font-weight="500">반환</text>
+          <g data-legend-semantic-kind="return" data-legend-x="161" data-legend-baseline="1148" data-legend-width="68">
+            <path d="M 161 1145 L 195 1145" class="a-default" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
+            <text x="204" y="1148" class="t-muted" font-size="10" font-weight="500">반환</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-x="251" data-legend-baseline="866" data-legend-width="161">
-            <path d="M 251 863 L 285 863" class="a-security" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-            <text x="294" y="866" class="t-muted" font-size="10" font-weight="500">승인 · API Key 인증</text>
+          <g data-legend-semantic-kind="security" data-legend-x="251" data-legend-baseline="1148" data-legend-width="161">
+            <path d="M 251 1145 L 285 1145" class="a-security" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+            <text x="294" y="1148" class="t-muted" font-size="10" font-weight="500">승인 · API Key 인증</text>
           </g>
-          <g data-legend-semantic-kind="dashed" data-legend-x="434" data-legend-baseline="866" data-legend-width="155">
-            <path d="M 434 863 L 468 863" class="a-dashed" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-            <text x="477" y="866" class="t-muted" font-size="10" font-weight="500">반려 · 비동기 반영</text>
+          <g data-legend-semantic-kind="dashed" data-legend-x="434" data-legend-baseline="1148" data-legend-width="155">
+            <path d="M 434 1145 L 468 1145" class="a-dashed" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+            <text x="477" y="1148" class="t-muted" font-size="10" font-weight="500">반려 · 비동기 반영</text>
           </g>
         </g>
       </svg>
@@ -5699,7 +5761,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <li>해결됨: eob 감사 로그에 실제 운영자가 남지 않던 문제 → gm_platform이 X-GM-Operator-Id / X-GM-Approver-Id(승인 건만) / X-GM-Execution-Id 헤더를 보내고, eob는 grant-mail을 log_mailbox에 actorType=GM, actorId=운영자 user_id, changes.approverId·executionId로 기록 (운영자 헤더가 없으면 GM_UNKNOWN)</li>
           <li>save-*는 eob 감사 로그 자체를 남기지 않음</li>
           <li>해결됨: 운영자 추적 → log_mailbox의 executionId로 eob 로그와 gm_platform의 api_execution을 바로 연결</li>
-          <li>grant-mail은 호출마다 새 sourceId를 만들어 중복을 막지 못함. 10초(기본값) 타임아웃으로 FAILED여도 지급됐을 수 있으니 재실행 전 확인 필요</li>
+          <li>해결됨: 타임아웃 뒤 재전송 시 중복 지급 → 실행 이력마다 멱등 키(UUID)를 한 번 발급해 저장하고, eob가 우편 sourceId로 써서 유니크 인덱스로 차단. 같은 키로 내용이 다르면 409 (10004)</li>
+          <li>다시 보내기 조건: 타임아웃·연결 실패·5xx·성공 후 결과 저장 실패처럼 결과를 모르는 실패만, 7일 이내. 편집 그리드 저장은 제외. OPERATOR는 본인 요청만</li>
+          <li>남은 한계: &quot;다시 보내기&quot; 대신 새로 실행하면 새 키가 발급되어 중복을 막지 못함</li>
+          <li>남은 한계: eob에서 이 키를 확인하는 API는 grant-mail뿐</li>
         </ul>
       </div>
 
@@ -5709,10 +5774,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>근거 커밋</h3>
         </div>
         <ul>
-          <li>gm_platform 07f40fb: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_APPROVE_API_EXECUTION.sql</li>
-          <li>enhance-or-bust fa4e322: src/contexts/gm/routes/gmRoutes.ts, src/contexts/gm/application/gmService.ts, src/shared-kernel/masterData/masterDataWatcher.ts</li>
+          <li>gm_platform 8579f0c: server/src/services/apiExecution.service.ts, database/procedures/SP_CREATE_API_EXECUTION.sql, SP_APPROVE_API_EXECUTION.sql, SP_RETRY_API_EXECUTION.sql</li>
+          <li>enhance-or-bust b9757f0: src/contexts/gm/routes/gmRoutes.ts, src/contexts/gm/application/gmService.ts, src/contexts/mailbox/infrastructure/mongoMailboxRepository.ts, src/shared-kernel/masterData/masterDataWatcher.ts</li>
           <li>실행자 식별 헤더 커밋: enhance-or-bust 4a005f4, gm_platform fa33a9b</li>
-          <li>coupon_platform 7e779c6: 이 흐름에는 관여하지 않음</li>
+          <li>멱등 키 커밋: enhance-or-bust d52aa62, gm_platform 8cdbd3c</li>
+          <li>coupon_platform f960910: 이 흐름에는 관여하지 않음</li>
           <li>코드 줄 단위 근거는 프로젝트별 다이어그램 참조</li>
         </ul>
       </div>
