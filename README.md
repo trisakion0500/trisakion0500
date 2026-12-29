@@ -6,10 +6,12 @@
 
 ## 프로젝트
 
+**직접 실행해 보기:** coupon_platform은 Docker만 있으면 레포를 받지 않고도 관리 화면까지 띄워 볼 수 있습니다. → [실행 방법](https://github.com/trisakion0500/coupon_platform#docker로-바로-실행하기)
+
 | 프로젝트 | 설명 | 핵심 기술 |
 |---|---|---|
 | [gm_platform](https://github.com/trisakion0500/gm_platform) · [다이어그램](https://trisakion0500.github.io/gm_platform/diagrams/) | API의 요청/응답 파라미터를 등록하면 입력 폼과 결과 화면이 자동으로 만들어지는 게임 운영툴 | Node.js 22, Express, TypeScript, MySQL 8.4(SP 전용), React 19, MCP, RAG(Qdrant) |
-| [coupon_platform](https://github.com/trisakion0500/coupon_platform) · [다이어그램](https://trisakion0500.github.io/coupon_platform/diagrams/) | 여러 게임이 함께 쓰는 멀티테넌트 쿠폰 발급/사용 서버 | Node.js 22, NestJS, TypeScript, MySQL 8.4(SP 전용), Redis, React 18 |
+| [coupon_platform](https://github.com/trisakion0500/coupon_platform) · [다이어그램](https://trisakion0500.github.io/coupon_platform/diagrams/) | 여러 게임이 함께 쓰는 멀티테넌트 쿠폰 발급/사용 서버 | Node.js 22, NestJS, TypeScript, MySQL 8.4(SP 전용), Redis, React 18, Docker Compose |
 | [trisakion-dev-convention-skill](https://github.com/trisakion0500/trisakion-dev-convention-skill) | SP, 동시성, 보안 개발 컨벤션을 Claude Code 스킬로 만들고, 그 기준으로 코드를 검증하는 서브에이전트를 붙인 프로젝트. gm_platform과 coupon_platform에 적용 중입니다 | Claude Code 스킬/서브에이전트, Node.js(커밋 전 크리덴셜 스캔) |
 | [enhance-or-bust](https://github.com/trisakion0500/enhance-or-bust) · [다이어그램](https://trisakion0500.github.io/enhance-or-bust/diagrams/) | 강화에 실패하면 카드가 파괴될 수 있는 방치형 RPG. gm_platform, coupon_platform 연동을 검증하는 게임서버로, 확률과 전투 판정을 모두 서버가 계산합니다 | Node.js 22, Express, TypeScript, MongoDB(낙관적 락, 트랜잭션, Change Streams), Redis |
 | [podium-de](https://github.com/trisakion0500/podium-de) · [다이어그램](https://trisakion0500.github.io/podium-de/diagrams/) | 시즌 랭킹, 정산, 보상 전달을 맡는 싱글테넌트 랭킹 플랫폼. MySQL이 원장이고 Redis는 다시 만들 수 있는 순위표입니다 | Node.js 22, Fastify 5, TypeScript, MySQL 8.4(SP 전용, 파티션), Redis 7.4 |
